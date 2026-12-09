@@ -1,0 +1,1 @@
+background_color = "#D3D3D3"
