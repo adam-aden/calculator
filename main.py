@@ -6,23 +6,19 @@ root.title('calculator')
 
 data = []
 total = []
-
+user = []
 
 def add(num):
     data.append(str(num))
+    user.append(str(num))
     show()
     
 def keys(k): #i try to make it split like 1 - 1
     fluch()
     if total and total[-1] not in ('+', '-', 'X', '÷'):
         total.append(k)
+        user.append(k)
         show()
-    current = ask.get()
-    ask.delete(0, tk.END)
-    ask.insert(0, current + str(k))
-    total.append(k)
-    print(total[-1])
-    show()
     
 def fluch():
     if data:
@@ -33,25 +29,36 @@ def fluch():
     
 def show():
     ask.delete(0, tk.END)
-    ask.insert(0, "".join(str("".join(str(i)for i in data))))
+    ask.insert(0, "".join(str("".join(str(i)for i in user))))
     
-def think(): 
+def think():
+    fluch()
     ind1 = total[0]
     ind2 = total[2]
     k = str(total[1])
+    print(total)
+    print(data)
     if k == "-":
         num = int(ind1) - int(ind2)
         answershow(num)
     elif k == "+":
-        num = ind1 + ind2
+        num = int(ind1) + int(ind2)
         answershow(num)
     elif k == "x":
-        num = ind1 * ind2
+        num = int(ind1) * int(ind2)
         answershow(num)
     elif k == "÷":
-        num = ind1 / ind2
+        num = int(ind1) / int(ind2)
         answershow(num)
-    
+    else:
+        return 
+
+def clear():
+    user.clear()
+    data.clear()
+    total.clear()
+    answer.delete(0, tk.END)
+    show()
 
 def answershow(num):
     answer.delete(0, tk.END)
@@ -113,6 +120,9 @@ divide.place(x=645, y=355)
 
 equal = tk.Button(root, text='=', width = 10, height= 5, command=think)
 equal.place(x=725, y=270)
+
+divide = tk.Button(root, text='c', width = 10, height = 5, command=clear)
+divide.place(x=485, y=355)
 
 clearall = tk.Button()
 
