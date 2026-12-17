@@ -13,7 +13,7 @@ def add(num):
     user.append(str(num))
     show()
     
-def keys(k): #i try to make it split like 1 - 1
+def keys(k):
     fluch()
     if total and total[-1] not in ('+', '-', 'X', '÷'):
         total.append(k)
