@@ -15,7 +15,7 @@ def add(num):
     
 def keys(k):
     fluch()
-    if total and total[-1] not in ('+', '-', 'X', '÷'):
+    if total and total[-1] not in ('+', '-', 'x', '÷'):
         total.append(k)
         user.append(k)
         show()
@@ -33,23 +33,26 @@ def show():
     
 def think():
     fluch()
-    ind1 = total[0]
-    ind2 = total[2]
-    k = str(total[1])
+    if not total:
+        return
+    result = int(total[0])
+    for i in range(1, len(total) -1, 2):
+        k = total[i]
+        num = int(total[i + 1])
     print(total)
     print(data)
-    if k == "-":
-        num = int(ind1) - int(ind2)
-        answershow(num)
+    if k == "-": 
+        pass
+        answershow(result)
     elif k == "+":
-        num = int(ind1) + int(ind2)
-        answershow(num)
+        pass
+        answershow(result)
     elif k == "x":
-        num = int(ind1) * int(ind2)
-        answershow(num)
+        pass
+        answershow(result)
     elif k == "÷":
-        num = int(ind1) / int(ind2)
-        answershow(num)
+        pass
+        answershow(result)
     else:
         return 
 
