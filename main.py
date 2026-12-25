@@ -39,22 +39,20 @@ def think():
     for i in range(1, len(total) -1, 2):
         k = total[i]
         num = int(total[i + 1])
-    print(total)
-    print(data)
-    if k == "-": 
-        pass
-        answershow(result)
-    elif k == "+":
-        pass
-        answershow(result)
-    elif k == "x":
-        pass
-        answershow(result)
-    elif k == "÷":
-        pass
-        answershow(result)
-    else:
-        return 
+        if k == "-": 
+            result = result - num
+        elif k == "+":
+            result = result + num
+        elif k == "x":
+            result = result * num
+        elif k == "÷":
+            if result == 0:
+                answershow("error")
+                return
+            result = result / num
+        else:
+            return
+    answershow(result)
 
 def clear():
     user.clear()
@@ -130,6 +128,5 @@ divide.place(x=485, y=355)
 clearall = tk.Button()
 
 show() 
-print(data)
 
 root.mainloop()
