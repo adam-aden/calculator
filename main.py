@@ -9,6 +9,9 @@ total = []
 user = []
 
 def add(num):
+    if num == ".":
+        if "." in data:
+            return
     data.append(str(num))
     user.append(str(num))
     show()
@@ -35,10 +38,10 @@ def think():
     fluch()
     if not total:
         return
-    result = int(total[0])
+    result = float(total[0])
     for i in range(1, len(total) -1, 2):
         k = total[i]
-        num = int(total[i + 1])
+        num = float(total[i + 1])
         if k == "-": 
             result = result - num
         elif k == "+":
@@ -63,7 +66,7 @@ def clear():
 
 def answershow(num):
     answer.delete(0, tk.END)
-    answer.insert(0, num)
+    answer.insert(0, round(num, 4))
     
 label = tk.Label(root, text="calculator", font = ('Arial', 10))
 label.place(x=655, y=10)
@@ -119,13 +122,16 @@ multiply.place(x=725, y=355)
 divide = tk.Button(root, text='÷', width = 10, height = 5, command=lambda: keys("÷"))
 divide.place(x=645, y=355)
 
+dot = tk.Button(root, text='.', width = 10, height=5, command=lambda: add("."))
+dot.place(x=805, y=100)
+
 equal = tk.Button(root, text='=', width = 10, height= 5, command=think)
 equal.place(x=725, y=270)
 
 divide = tk.Button(root, text='c', width = 10, height = 5, command=clear)
 divide.place(x=485, y=355)
 
-clearall = tk.Button()
+
 
 show() 
 
