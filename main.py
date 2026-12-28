@@ -16,7 +16,30 @@ def add(num):
     user.append(str(num))
     show()
     
+ro = []
+
 def keys(k):
+    global ro
+    if k == "(":
+        fluch()
+        total.append(k)
+        user.append(k)
+        ro.append(k)
+        show()
+        return
+    
+    if k == ")":
+        fluch()
+        if not ro:
+            return
+        if total and total[-1] in ('+', '-', 'x', '÷'): 
+            return
+        total.append(k)
+        user.append(k)
+        show()
+        ro.pop()
+        return
+        
     fluch()
     if total and total[-1] not in ('+', '-', 'x', '÷'):
         total.append(k)
@@ -33,40 +56,71 @@ def fluch():
 def show():
     ask.delete(0, tk.END)
     ask.insert(0, "".join(str("".join(str(i)for i in user))))
-    
+
+def calc_flat(c):
+    if not c or len(c) % 2 == 0:
+        return "error"
+    result = float(c[0])
+    for i in range(1, len(c) - 1, 2):
+        k = c[i]
+        num = float(c[i + 1])
+        if k == "-":
+            result -= num
+        elif k == "+":
+            result += num
+        elif k == "x":
+            result *= num
+        elif k == "÷":
+            if num == 0:
+                return "error"
+            result /= num
+        else:
+            return "error"
+    return result
+
 def think():
     fluch()
     if not total:
         return
-    result = float(total[0])
-    for i in range(1, len(total) -1, 2):
-        k = total[i]
-        num = float(total[i + 1])
-        if k == "-": 
-            result = result - num
-        elif k == "+":
-            result = result + num
-        elif k == "x":
-            result = result * num
-        elif k == "÷":
-            if result == 0:
-                answershow("error")
-                return
-            result = result / num
-        else:
+    while "(" in total:
+        open_idx = -1
+        close_idx = -1
+        for i, item in enumerate(total):
+            if item == "(":
+                open_idx = i
+            elif item == ")":
+                close_idx = i
+                break
+
+        inner = total[open_idx + 1 : close_idx]
+        print("inner=", inner)
+        subresult = calc_flat(inner)
+        if subresult == "error":
+            answershow("error")
             return
-    answershow(result)
+        total[open_idx : close_idx + 1] = [str(subresult)]
+    print("total before final =", total)
+    
+    if "error" in total:
+        answershow("error")
+    
+    final = calc_flat(total)
+    answershow(final)
 
 def clear():
     user.clear()
     data.clear()
     total.clear()
+    ro.clear()
     answer.delete(0, tk.END)
     show()
 
 def answershow(num):
     answer.delete(0, tk.END)
-    answer.insert(0, round(num, 4))
+    if isinstance(num, (int, float)):
+        answer.insert(0, round(num, 4))
+    else:
+        answer.insert(0, str(num))
     
 label = tk.Label(root, text="calculator", font = ('Arial', 10))
 label.place(x=655, y=10)
@@ -124,6 +178,12 @@ divide.place(x=645, y=355)
 
 dot = tk.Button(root, text='.', width = 10, height=5, command=lambda: add("."))
 dot.place(x=805, y=100)
+
+button4 = tk.Button(root, text='(', width = 10, height = 5, command=lambda: keys("("))
+button4.place(x=805, y=185)
+
+button4 = tk.Button(root, text=')', width = 10, height = 5, command=lambda: keys(")"))
+button4.place(x=805, y=270)
 
 equal = tk.Button(root, text='=', width = 10, height= 5, command=think)
 equal.place(x=725, y=270)
